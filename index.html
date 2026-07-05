@@ -12,7 +12,8 @@
     --accent:#2d6a2d;--accent2:#4caf50;--teal:#81c784;
     --text:#e8f0e8;--muted:#8ba08b;--border:#2a402a;--card:#111811;
   }
-  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden;}
   a{color:var(--accent2);text-decoration:none;}
   a:hover{text-decoration:underline;}
 
@@ -21,7 +22,9 @@
     backdrop-filter:blur(12px);border-bottom:1px solid var(--border);
     padding:0 2rem;z-index:100;
     display:flex;align-items:center;justify-content:space-between;height:60px;
+    animation:navSlideDown 0.6s ease;
   }
+  @keyframes navSlideDown{from{transform:translateY(-100%);}to{transform:translateY(0);}}
   .nav-logo{font-family:'Fira Code',monospace;font-size:15px;color:var(--accent2);}
   .nav-links{display:flex;gap:1.5rem;}
   .nav-links a{color:var(--muted);font-size:14px;transition:color 0.2s;}
@@ -30,53 +33,67 @@
   section{padding:5rem 0;}
   .container{max-width:900px;margin:0 auto;padding:0 2rem;}
 
-  /* Hero */
-  #hero{min-height:100vh;display:flex;align-items:center;padding-top:60px;}
-  .hero-label{font-family:'Fira Code',monospace;font-size:13px;color:var(--teal);margin-bottom:1.2rem;letter-spacing:0.05em;}
-  .hero-name{font-size:clamp(2.5rem,6vw,4rem);font-weight:600;line-height:1.1;margin-bottom:0.5rem;}
-  .hero-name span{color:var(--accent2);}
-  .hero-title{font-size:clamp(1rem,2.5vw,1.3rem);color:var(--muted);margin-bottom:1.5rem;font-weight:400;}
-  .hero-desc{max-width:560px;color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:2.5rem;}
-  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
-  .btn-primary{background:var(--accent2);color:#fff;padding:0.7rem 1.5rem;border-radius:8px;font-size:14px;font-weight:500;transition:background 0.2s;}
-  .btn-primary:hover{background:var(--teal);text-decoration:none;color:#000;}
-  .btn-outline{border:1px solid var(--border);color:var(--text);padding:0.7rem 1.5rem;border-radius:8px;font-size:14px;font-weight:500;transition:border-color 0.2s;}
-  .btn-outline:hover{border-color:var(--accent2);text-decoration:none;}
-  .hero-tags{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:2rem;}
-  .tag{background:var(--bg3);border:1px solid var(--border);padding:0.3rem 0.8rem;border-radius:20px;font-size:12px;font-family:'Fira Code',monospace;color:var(--accent2);}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  .reveal-stagger.visible > *{animation:fadeUp 0.6s ease forwards;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
 
-  /* Section title */
+  #hero{min-height:100vh;display:flex;align-items:center;padding-top:60px;}
+  .hero-label{font-family:'Fira Code',monospace;font-size:13px;color:var(--teal);margin-bottom:1.2rem;letter-spacing:0.05em;
+    opacity:0;animation:fadeUp 0.6s ease 0.1s forwards;}
+  .hero-name{font-size:clamp(2.5rem,6vw,4rem);font-weight:600;line-height:1.1;margin-bottom:0.5rem;
+    opacity:0;animation:fadeUp 0.6s ease 0.25s forwards;}
+  .hero-name span{color:var(--accent2);position:relative;}
+  .hero-name span::after{
+    content:'|';position:absolute;right:-10px;color:var(--accent2);
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .hero-title{font-size:clamp(1rem,2.5vw,1.3rem);color:var(--muted);margin-bottom:1.5rem;font-weight:400;
+    opacity:0;animation:fadeUp 0.6s ease 0.4s forwards;}
+  .hero-desc{max-width:560px;color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:2.5rem;
+    opacity:0;animation:fadeUp 0.6s ease 0.55s forwards;}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.6s ease 0.7s forwards;}
+  .btn-primary{background:var(--accent2);color:#fff;padding:0.7rem 1.5rem;border-radius:8px;font-size:14px;font-weight:500;transition:all 0.25s;display:inline-block;}
+  .btn-primary:hover{background:var(--teal);text-decoration:none;color:#000;transform:translateY(-3px);box-shadow:0 8px 20px rgba(76,175,80,0.3);}
+  .btn-outline{border:1px solid var(--border);color:var(--text);padding:0.7rem 1.5rem;border-radius:8px;font-size:14px;font-weight:500;transition:all 0.25s;display:inline-block;}
+  .btn-outline:hover{border-color:var(--accent2);text-decoration:none;transform:translateY(-3px);}
+  .hero-tags{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:2rem;opacity:0;animation:fadeUp 0.6s ease 0.85s forwards;}
+  .tag{background:var(--bg3);border:1px solid var(--border);padding:0.3rem 0.8rem;border-radius:20px;font-size:12px;font-family:'Fira Code',monospace;color:var(--accent2);transition:all 0.25s;}
+  .tag:hover{border-color:var(--accent2);transform:translateY(-2px);}
+
   .section-header{margin-bottom:3rem;}
   .section-label{font-family:'Fira Code',monospace;font-size:12px;color:var(--teal);letter-spacing:0.1em;margin-bottom:0.5rem;}
   .section-title{font-size:1.8rem;font-weight:600;}
 
-  /* About */
   #about .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
   .about-text p{color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:1rem;}
   .about-text p strong{color:var(--text);}
-  .info-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;}
+  .info-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:border-color 0.3s, transform 0.3s;}
+  .info-card:hover{border-color:var(--accent2);transform:translateY(-3px);}
   .info-card h4{font-size:12px;color:var(--teal);font-family:'Fira Code',monospace;letter-spacing:0.05em;margin-bottom:1rem;}
   .info-item{display:flex;align-items:flex-start;gap:0.75rem;padding:0.75rem;background:var(--bg3);border-radius:8px;margin-bottom:0.5rem;}
   .info-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
   .info-name{font-size:13px;font-weight:500;line-height:1.4;}
   .info-org{font-size:11px;color:var(--muted);margin-top:2px;}
 
-  /* Skills */
   #skills .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;}
-  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;}
+  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:border-color 0.3s, transform 0.3s;}
+  .skill-card:hover{border-color:var(--accent2);transform:translateY(-4px);}
   .skill-card-title{font-size:12px;color:var(--teal);font-weight:500;letter-spacing:0.05em;margin-bottom:1rem;font-family:'Fira Code',monospace;}
   .skill-pills{display:flex;flex-wrap:wrap;gap:0.4rem;}
-  .skill-pill{background:var(--bg3);border:1px solid var(--border);padding:0.25rem 0.65rem;border-radius:6px;font-size:12px;color:var(--text);}
+  .skill-pill{background:var(--bg3);border:1px solid var(--border);padding:0.25rem 0.65rem;border-radius:6px;font-size:12px;color:var(--text);transition:all 0.2s;}
+  .skill-pill:hover{border-color:var(--accent2);transform:scale(1.05);}
   .skill-pill.highlight{border-color:var(--accent2);color:var(--accent2);}
 
-  /* Projects */
   #projects .projects-grid{display:grid;gap:1.25rem;}
-  .project-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:border-color 0.2s;}
-  .project-card:hover{border-color:var(--accent2);}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:border-color 0.3s, transform 0.3s, box-shadow 0.3s;}
+  .project-card:hover{border-color:var(--accent2);transform:translateY(-5px);box-shadow:0 12px 30px rgba(0,0,0,0.35);}
   .project-card.featured{border-color:var(--accent2);position:relative;overflow:hidden;}
   .project-card.featured::before{content:'featured';position:absolute;top:1rem;right:1rem;background:var(--accent2);color:#fff;font-size:10px;padding:0.2rem 0.6rem;border-radius:20px;font-weight:500;letter-spacing:0.05em;}
   .project-header{display:flex;align-items:start;gap:1rem;margin-bottom:0.75rem;}
-  .project-icon{width:40px;height:40px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .project-icon{width:40px;height:40px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:transform 0.3s;}
+  .project-card:hover .project-icon{transform:rotate(-8deg) scale(1.1);}
   .project-name{font-size:16px;font-weight:500;margin-bottom:0.2rem;}
   .project-status{font-size:11px;color:var(--teal);}
   .project-desc{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:1rem;}
@@ -86,30 +103,29 @@
   .project-link{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:0.3rem;transition:color 0.2s;}
   .project-link:hover{color:var(--accent2);text-decoration:none;}
 
-  /* Education */
   #education .edu-grid{display:grid;gap:1rem;}
-  .edu-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;justify-content:space-between;align-items:start;gap:1rem;}
+  .edu-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;justify-content:space-between;align-items:start;gap:1rem;transition:border-color 0.3s, transform 0.3s;}
+  .edu-card:hover{border-color:var(--accent2);transform:translateY(-3px);}
   .edu-degree{font-size:15px;font-weight:500;margin-bottom:0.2rem;}
   .edu-school{font-size:13px;color:var(--muted);margin-bottom:0.3rem;}
   .edu-score{font-size:12px;color:var(--teal);font-family:'Fira Code',monospace;}
   .edu-year{font-size:12px;color:var(--muted);white-space:nowrap;font-family:'Fira Code',monospace;}
 
-  /* Certifications */
   #certifications .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;}
-  .cert-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;gap:0.75rem;align-items:flex-start;transition:border-color 0.2s;}
-  .cert-card:hover{border-color:var(--accent2);}
+  .cert-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;gap:0.75rem;align-items:flex-start;transition:border-color 0.3s, transform 0.3s;}
+  .cert-card:hover{border-color:var(--accent2);transform:translateY(-4px);}
   .cert-emoji{font-size:22px;flex-shrink:0;}
   .cert-name{font-size:13px;font-weight:500;line-height:1.4;margin-bottom:0.2rem;}
   .cert-org{font-size:11px;color:var(--muted);}
 
-  /* Contact */
   #contact{border-top:1px solid var(--border);}
-  .contact-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2.5rem;text-align:center;}
+  .contact-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2.5rem;text-align:center;transition:border-color 0.3s;}
+  .contact-card:hover{border-color:var(--accent2);}
   .contact-card h3{font-size:1.5rem;font-weight:600;margin-bottom:0.75rem;}
   .contact-card p{color:var(--muted);font-size:15px;margin-bottom:2rem;}
   .contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
-  .contact-link{display:flex;align-items:center;gap:0.5rem;background:var(--bg3);border:1px solid var(--border);padding:0.65rem 1.25rem;border-radius:8px;font-size:14px;color:var(--text);transition:border-color 0.2s;}
-  .contact-link:hover{border-color:var(--accent2);text-decoration:none;color:var(--text);}
+  .contact-link{display:flex;align-items:center;gap:0.5rem;background:var(--bg3);border:1px solid var(--border);padding:0.65rem 1.25rem;border-radius:8px;font-size:14px;color:var(--text);transition:all 0.25s;}
+  .contact-link:hover{border-color:var(--accent2);text-decoration:none;color:var(--text);transform:translateY(-3px);}
 
   footer{border-top:1px solid var(--border);padding:1.5rem 2rem;text-align:center;color:var(--muted);font-size:13px;font-family:'Fira Code',monospace;}
 
@@ -140,11 +156,11 @@
   <div class="container">
     <div class="hero-label">👋 hello, I'm</div>
     <h1 class="hero-name">Harini <span>S</span></h1>
-    <p class="hero-title">Java Developer · Web Application Developer · AWS Certified</p>
+    <p class="hero-title">Java Developer · Web Application Developer · Full-Stack Enthusiast</p>
     <p class="hero-desc">
       MCA student at VIT Vellore with a strong foundation in Core Java, Servlets, JSP, and MySQL.
       Experienced in building full-stack Java web applications with Collections Framework,
-      Multithreading, and JDBC. AWS Certified Cloud Practitioner.
+      Multithreading, and JDBC. Completed AWS Cloud Practitioner Essentials training.
     </p>
     <div class="hero-btns">
       <a href="#projects" class="btn-primary">View Projects</a>
@@ -156,22 +172,22 @@
       <span class="tag">Collections</span>
       <span class="tag">Multithreading</span>
       <span class="tag">JDBC & MySQL</span>
-      <span class="tag">AWS ☁️</span>
+      <span class="tag">AWS (Basics) ☁️</span>
     </div>
   </div>
 </section>
 
 <section id="about">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header reveal">
       <div class="section-label">// about me</div>
       <h2 class="section-title">Who I Am</h2>
     </div>
-    <div class="about-grid">
+    <div class="about-grid reveal">
       <div class="about-text">
         <p>I'm a final-year <strong>MCA student at Vellore Institute of Technology</strong>, passionate about building robust and scalable Java web applications.</p>
         <p>I have hands-on experience with <strong>Core Java concepts</strong> including OOP, Collections Framework (ArrayList, HashMap), Multithreading (ReentrantLock, ExecutorService), and Exception Handling.</p>
-        <p>I build full-stack applications using <strong>Servlets, JSP, JDBC, and MySQL</strong> with clean DAO architecture and design patterns like Singleton. I'm currently learning <strong>Spring Boot and Hibernate</strong> to expand into enterprise Java development.</p>
+        <p>I build full-stack applications using <strong>Servlets, JSP, JDBC, and MySQL</strong> with clean DAO architecture and design patterns like Singleton. I'm continuously exploring new frameworks and technologies to expand into enterprise Java development.</p>
         <p>Languages: <strong>Tamil, English</strong></p>
       </div>
       <div style="display:flex;flex-direction:column;gap:1rem;">
@@ -197,8 +213,8 @@
           <div class="info-item">
             <div class="info-icon">☁️</div>
             <div>
-              <div class="info-name">AWS Certified Cloud Practitioner</div>
-              <div class="info-org">Amazon Web Services</div>
+              <div class="info-name">AWS Cloud Practitioner Essentials</div>
+              <div class="info-org">Amazon Web Services · Training</div>
             </div>
           </div>
         </div>
@@ -209,11 +225,11 @@
 
 <section id="skills">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header reveal">
       <div class="section-label">// technical skills</div>
       <h2 class="section-title">What I Work With</h2>
     </div>
-    <div class="skills-grid">
+    <div class="skills-grid reveal reveal-stagger">
       <div class="skill-card">
         <div class="skill-card-title">Core Java</div>
         <div class="skill-pills">
@@ -246,13 +262,11 @@
         </div>
       </div>
       <div class="skill-card">
-        <div class="skill-card-title">Frameworks (Learning)</div>
+        <div class="skill-card-title">Backend & APIs</div>
         <div class="skill-pills">
-          <span class="skill-pill">Spring</span>
-          <span class="skill-pill">Spring Boot</span>
-          <span class="skill-pill">Hibernate</span>
           <span class="skill-pill">FastAPI</span>
           <span class="skill-pill">REST APIs</span>
+          <span class="skill-pill">JSON</span>
         </div>
       </div>
       <div class="skill-card">
@@ -262,7 +276,7 @@
           <span class="skill-pill">GitHub Copilot</span>
           <span class="skill-pill">ChatGPT</span>
           <span class="skill-pill">Claude</span>
-          <span class="skill-pill highlight">AWS ☁️</span>
+          <span class="skill-pill highlight">AWS Cloud Practitioner Essentials ☁️</span>
         </div>
       </div>
       <div class="skill-card">
@@ -282,11 +296,11 @@
 
 <section id="projects">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header reveal">
       <div class="section-label">// projects</div>
       <h2 class="section-title">What I've Built</h2>
     </div>
-    <div class="projects-grid">
+    <div class="projects-grid reveal reveal-stagger">
 
       <div class="project-card featured">
         <div class="project-header">
@@ -347,6 +361,35 @@
 
       <div class="project-card">
         <div class="project-header">
+          <div class="project-icon">🩺</div>
+          <div>
+            <div class="project-name">Skin Disease Classification Using Deep Learning</div>
+            <div class="project-status">✅ Completed</div>
+          </div>
+        </div>
+        <p class="project-desc">
+          A hybrid CNN + DenseNet deep learning model using Transfer Learning,
+          achieving 96.83% accuracy on a dermatology dataset sourced from Kaggle.
+          Built a real-time ReactJS frontend integrated with a FastAPI backend
+          for live image upload and disease prediction via REST API with JSON
+          response handling. Leveraged AI-assisted development tools including
+          GitHub Copilot and Claude during development.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">CNN</span>
+          <span class="tech-tag">DenseNet</span>
+          <span class="tech-tag">Transfer Learning</span>
+          <span class="tech-tag">ReactJS</span>
+          <span class="tech-tag">FastAPI</span>
+          <span class="tech-tag">REST API</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/harini23-dot" target="_blank" class="project-link">↗ View on GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
           <div class="project-icon">📰</div>
           <div>
             <div class="project-name">Hybrid News Recommendation System</div>
@@ -378,11 +421,11 @@
 
 <section id="education">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header reveal">
       <div class="section-label">// education</div>
       <h2 class="section-title">Academic Background</h2>
     </div>
-    <div class="edu-grid">
+    <div class="edu-grid reveal reveal-stagger">
       <div class="edu-card">
         <div>
           <div class="edu-degree">Master of Computer Applications (MCA)</div>
@@ -421,16 +464,16 @@
 
 <section id="certifications">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header reveal">
       <div class="section-label">// certifications</div>
       <h2 class="section-title">Credentials</h2>
     </div>
-    <div class="cert-grid">
+    <div class="cert-grid reveal reveal-stagger">
       <div class="cert-card">
         <div class="cert-emoji">☁️</div>
         <div>
-          <div class="cert-name">AWS Certified Cloud Practitioner</div>
-          <div class="cert-org">Amazon Web Services</div>
+          <div class="cert-name">AWS Cloud Practitioner Essentials</div>
+          <div class="cert-org">Amazon Web Services · Training</div>
         </div>
       </div>
       <div class="cert-card">
@@ -467,9 +510,9 @@
 
 <section id="contact">
   <div class="container">
-    <div class="contact-card">
+    <div class="contact-card reveal">
       <h3>Let's Connect</h3>
-      <p>Open to internship opportunities in Java Development, Web Applications, and Digital Banking Solutions.</p>
+      <p>Open to internship opportunities in Java Development, Web Applications, and Full-Stack Development.</p>
       <div class="contact-links">
         <a href="mailto:harini0810305@gmail.com" class="contact-link">📧 harini0810305@gmail.com</a>
         <a href="https://github.com/harini23-dot" target="_blank" class="contact-link">🐙 GitHub</a>
@@ -482,6 +525,19 @@
 <footer>
   built with ♥ by harini s · 2025
 </footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
